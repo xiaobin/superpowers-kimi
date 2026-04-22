@@ -143,6 +143,16 @@ After saving the plan, offer execution choice:
 
 **Which approach?"**
 
+**Non-interactive mode:** If you cannot ask the user to choose, you MUST explicitly state which option you are selecting and why, using the same decision-block format from the brainstorming skill:
+
+```
+--- EXECUTION CHOICE ---
+Option: [Subagent-Driven / Inline Execution]
+Reason: [...]
+Note: Selected automatically because session is non-interactive.
+Override: Say so in your next message if you prefer the other option.
+```
+
 **If Subagent-Driven chosen:**
 - **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
 - Fresh subagent per task + two-stage review

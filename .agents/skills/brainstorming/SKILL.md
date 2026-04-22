@@ -11,7 +11,41 @@ Start by understanding the current project context, then ask questions one at a 
 
 <HARD-GATE>
 Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies to EVERY project regardless of perceived simplicity.
+
+<EXTREMELY-IMPORTANT>
+In non-interactive mode (where AskUserQuestion is unavailable and you must "make your best judgment and proceed"): You are NOT allowed to skip the decision points silently. Before proceeding past any gate that requires user choice, you MUST explicitly output ALL of the following in your response:
+
+1. **Your assumptions** — anything you had to guess because you could not ask
+2. **The 2-3 approaches** you considered, with trade-offs
+3. **Your recommended approach** and the explicit reasoning
+4. **A clear statement** that you are proceeding with this choice because the session is non-interactive, and the user can override it in their next message
+
+The user must be able to read your response and understand every key decision you made on their behalf. NEVER hide choices inside implementation details.
+</EXTREMELY-IMPORTANT>
 </HARD-GATE>
+
+## Non-Interactive Mode Checkpoint
+
+In non-interactive mode, your response is the ONLY chance the user has to see your thinking before you act. Structure it as a visible checkpoint:
+
+```
+--- ASSUMPTIONS ---
+[What I assumed because I couldn't ask]
+
+--- APPROACHES CONSIDERED ---
+A: [...]
+B: [...]
+C: [...]
+
+--- RECOMMENDATION ---
+I recommend [X] because [...]
+
+--- NEXT STEP ---
+Proceeding with detailed design based on [X].
+If you want a different approach, say so in your next message.
+```
+
+Only after this checkpoint should you continue with design or implementation.
 
 ## Anti-Pattern: "This Is Too Simple To Need A Design"
 
@@ -40,6 +74,7 @@ digraph brainstorming {
     "Offer Visual Companion\n(own message, no other content)" [shape=box];
     "Ask clarifying questions" [shape=box];
     "Propose 2-3 approaches" [shape=box];
+    "User selects approach?" [shape=diamond];
     "Present design sections" [shape=box];
     "User approves design?" [shape=diamond];
     "Write design doc" [shape=box];
@@ -52,7 +87,9 @@ digraph brainstorming {
     "Visual questions ahead?" -> "Ask clarifying questions" [label="no"];
     "Offer Visual Companion\n(own message, no other content)" -> "Ask clarifying questions";
     "Ask clarifying questions" -> "Propose 2-3 approaches";
-    "Propose 2-3 approaches" -> "Present design sections";
+    "Propose 2-3 approaches" -> "User selects approach?";
+    "User selects approach?" -> "Propose 2-3 approaches" [label="no, revise/hybrid"];
+    "User selects approach?" -> "Present design sections" [label="yes"];
     "Present design sections" -> "User approves design?";
     "User approves design?" -> "Present design sections" [label="no, revise"];
     "User approves design?" -> "Write design doc" [label="yes"];
@@ -83,13 +120,21 @@ digraph brainstorming {
 - Present options conversationally with your recommendation and reasoning
 - Lead with your recommended option and explain why
 
+<CHOICE-GATE>
+After presenting the approaches, you MUST STOP and get the user's explicit choice before proceeding to detailed design. Do NOT assume they want your recommended option. Do NOT proceed to "Present design" until the user has confirmed which approach they want (or a hybrid/modification of one).
+
+When in interactive mode, use the AskUserQuestion tool to present the choices. When not in interactive mode, present the choices clearly and state that you will proceed with your recommended option unless the user objects in their next message.
+</CHOICE-GATE>
+
 **Presenting the design:**
 
-- Once you believe you understand what you're building, present the design
+- Once the user has selected an approach, present the design for that approach
 - Scale each section to its complexity: a few sentences if straightforward, up to 200-300 words if nuanced
-- Ask after each section whether it looks right so far
+- After each section, STOP and get user approval before continuing to the next section
 - Cover: architecture, components, data flow, error handling, testing
 - Be ready to go back and clarify if something doesn't make sense
+
+When in interactive mode, use AskUserQuestion to ask for approval after each section. When not in interactive mode, state clearly that you are waiting for approval before continuing.
 
 **Design for isolation and clarity:**
 

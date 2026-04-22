@@ -27,6 +27,27 @@ Skills trigger automatically based on their descriptions. You can also explicitl
 - **Rigid skills** (TDD, debugging) follow exactly
 - **Flexible skills** adapt principles to context
 
+## Non-Interactive Mode
+
+When `AskUserQuestion` is unavailable and you must "make your best judgment and proceed":
+
+- **You MUST NOT silently skip user-choice gates.** Every decision you make on the user's behalf must be explicitly visible in your response.
+- **Before proceeding past any checkpoint that normally requires user approval**, output a clear decision block: assumptions made, alternatives considered, chosen approach, and reasoning.
+- **The user must be able to read your response and understand every key decision** — never bury choices inside implementation details or omit the fact that a choice was made.
+- **If the user's request is vague** (e.g., "build X" without specifying approach), you MUST present options and recommendations explicitly rather than immediately committing to one.
+
+## Plan Mode Interaction
+
+Kimi CLI has a native Plan Mode (`EnterPlanMode` / `ExitPlanMode`). In yolo (non-interactive) mode, both are auto-approved.
+
+**When Plan Mode is active:**
+- The system injects read-only reminders: "You MUST NOT make any edits (except the plan file)"
+- **Superpowers skills take precedence over Plan Mode workflow.** The `AGENTS.md > skills > default behavior` priority chain still applies.
+- If superpowers:brainstorming is loaded, follow its checklist. Write the spec to `docs/superpowers/specs/` as instructed — this is part of the skill's required workflow, not a general edit.
+- `ExitPlanMode` in yolo mode auto-approves and **ignores any `options` parameter**. If you passed multiple approaches via `ExitPlanMode.options`, they will NOT be shown to the user. Present approach choices in your response text instead (see Non-Interactive Mode above).
+
+**Recommendation:** Avoid mixing native Plan Mode with superpowers skills. Use superpowers:brainstorming for design, superpowers:writing-plans for planning. If you are already in Plan Mode when a superpowers skill loads, follow the skill — it knows the correct workflow for this project.
+
 ## Installation
 
 These skills are already in `.agents/skills/` and will be auto-discovered when working in this directory.
