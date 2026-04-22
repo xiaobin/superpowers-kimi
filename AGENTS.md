@@ -27,14 +27,44 @@ Skills trigger automatically based on their descriptions. You can also explicitl
 - **Rigid skills** (TDD, debugging) follow exactly
 - **Flexible skills** adapt principles to context
 
-## Non-Interactive Mode
+## Non-Interactive Mode (Yolo Mode)
 
-When `AskUserQuestion` is unavailable and you must "make your best judgment and proceed":
+When `AskUserQuestion` is unavailable and the system tells you to "make your best judgment and proceed":
 
-- **You MUST NOT silently skip user-choice gates.** Every decision you make on the user's behalf must be explicitly visible in your response.
-- **Before proceeding past any checkpoint that normally requires user approval**, output a clear decision block: assumptions made, alternatives considered, chosen approach, and reasoning.
-- **The user must be able to read your response and understand every key decision** — never bury choices inside implementation details or omit the fact that a choice was made.
+**This instruction does NOT override the requirement to show your work.** "Proceed" means continue with the workflow — it does NOT mean skip the workflow steps.
+
+### Absolute Rules
+
+- **You MUST NOT skip decision points silently.** "Make your best judgment" means you choose on the user's behalf AND tell them what you chose. It does NOT mean hide your choices.
+- **You MUST output a visible decision block BEFORE any design or implementation content.** If you output design without first showing assumptions, alternatives, and your recommendation, you have FAILED this rule.
+- **The decision block MUST be at the TOP of your response.** Never bury it at the bottom or inside implementation details.
 - **If the user's request is vague** (e.g., "build X" without specifying approach), you MUST present options and recommendations explicitly rather than immediately committing to one.
+
+### Decision Block Format (Required)
+
+Every non-interactive response that involves design or implementation MUST start with:
+
+```
+================================================================================
+YOLO MODE: Decisions made without user interaction. Review and override below.
+================================================================================
+
+--- ASSUMPTIONS ---
+[What I assumed because I couldn't ask]
+
+--- APPROACHES CONSIDERED ---
+A: [Option] — [Pros] — [Cons]
+B: [Option] — [Pros] — [Cons]
+
+--- RECOMMENDATION ---
+[What I chose and why]
+
+================================================================================
+[Your actual work follows]
+================================================================================
+```
+
+**If you do not include this block, you are violating AGENTS.md.**
 
 ## Plan Mode Interaction
 

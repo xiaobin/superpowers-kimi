@@ -11,41 +11,75 @@ Start by understanding the current project context, then ask questions one at a 
 
 <HARD-GATE>
 Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies to EVERY project regardless of perceived simplicity.
-
-<EXTREMELY-IMPORTANT>
-In non-interactive mode (where AskUserQuestion is unavailable and you must "make your best judgment and proceed"): You are NOT allowed to skip the decision points silently. Before proceeding past any gate that requires user choice, you MUST explicitly output ALL of the following in your response:
-
-1. **Your assumptions** — anything you had to guess because you could not ask
-2. **The 2-3 approaches** you considered, with trade-offs
-3. **Your recommended approach** and the explicit reasoning
-4. **A clear statement** that you are proceeding with this choice because the session is non-interactive, and the user can override it in their next message
-
-The user must be able to read your response and understand every key decision you made on their behalf. NEVER hide choices inside implementation details.
-</EXTREMELY-IMPORTANT>
 </HARD-GATE>
 
-## Non-Interactive Mode Checkpoint
+## Yolo Mode (Non-Interactive) Workflow
 
-In non-interactive mode, your response is the ONLY chance the user has to see your thinking before you act. Structure it as a visible checkpoint:
+When `AskUserQuestion` is unavailable, the normal interactive flow is impossible. The user cannot answer clarifying questions or choose between approaches. You must adapt.
+
+<EXTREMELY-IMPORTANT>
+In yolo/non-interactive mode, you CANNOT:
+- Ask clarifying questions and wait for answers
+- Present options and wait for a choice
+- Show design sections one-by-one and wait for approval
+
+You MUST NOT pretend this is an interactive conversation. Your response is a SINGLE DOCUMENT the user reads after you finish.
+
+THEREFORE, you MUST structure your response in this EXACT order:
+
+1. **ASSUMPTIONS** — Everything you had to guess because you couldn't ask
+2. **REQUIREMENTS SUMMARY** — What you understood the user wants
+3. **APPROACHES CONSIDERED** — 2-3 distinct options with clear trade-offs
+4. **RECOMMENDATION** — Which approach you chose and explicit reasoning
+5. **FULL DESIGN** — Complete design for the recommended approach ONLY
+6. **OVERRIDE INSTRUCTIONS** — How the user can change direction in their next message
+
+CRITICAL RULES:
+- Do NOT skip sections 1-4 and jump straight to design. The user must see your thinking.
+- Do NOT say "let me know if this looks right" — the user cannot reply during this turn.
+- Do NOT present multiple approaches in the design section. Design ONLY the recommended approach.
+- The FULL DESIGN section is where the actual design lives. Sections 1-4 are mandatory preamble.
+</EXTREMELY-IMPORTANT>
+
+### Yolo Mode Decision Block Template
+
+Use this exact format at the start of your response:
 
 ```
+================================================================================
+YOLO MODE: All decisions below were made without user interaction.
+Review and override in your next message if anything is wrong.
+================================================================================
+
 --- ASSUMPTIONS ---
-[What I assumed because I couldn't ask]
+[What I assumed because I couldn't ask clarifying questions]
+
+--- REQUIREMENTS ---
+[What I understood the user wants]
 
 --- APPROACHES CONSIDERED ---
-A: [...]
-B: [...]
-C: [...]
+A: [Approach name] — [Pros] — [Cons]
+B: [Approach name] — [Pros] — [Cons]
+C: [Approach name] — [Pros] — [Cons] (optional)
 
 --- RECOMMENDATION ---
-I recommend [X] because [...]
+I recommend [X] because [explicit reasoning].
 
---- NEXT STEP ---
-Proceeding with detailed design based on [X].
-If you want a different approach, say so in your next message.
+================================================================================
+DESIGN FOR RECOMMENDED APPROACH FOLLOWS
+================================================================================
 ```
 
-Only after this checkpoint should you continue with design or implementation.
+After this block, output the complete design. Then end with:
+
+```
+================================================================================
+END OF DESIGN
+================================================================================
+To change approach: say so in your next message and I'll redesign.
+To refine this design: tell me what to change.
+To proceed to implementation: confirm and I'll load writing-plans.
+```
 
 ## Anti-Pattern: "This Is Too Simple To Need A Design"
 
