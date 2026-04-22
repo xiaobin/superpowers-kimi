@@ -37,7 +37,7 @@ kimi --skills-dir /path/to/superpowers-kimi/.agents/skills
 
 ## The Basic Workflow
 
-1. **brainstorming** - Activates before writing code. Refines rough ideas through questions, explores alternatives, presents design in sections for validation. Saves design document.
+1. **brainstorming** - Activates before writing code. Refines rough ideas through questions, explores alternatives, presents design in sections for validation. Includes an optional **visual companion** for browser-based mockups and diagrams. Saves design document.
 
 2. **using-git-worktrees** - Activates after design approval. Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
 
@@ -75,9 +75,32 @@ kimi --skills-dir /path/to/superpowers-kimi/.agents/skills
 - **finishing-a-development-branch** - Merge/PR decision workflow
 - **subagent-driven-development** - Fast iteration with two-stage review
 
+**Tools & References**
+- **visual-companion** - Browser-based server for mockups, diagrams, and visual A/B testing during brainstorming
+- **spec-document-reviewer** - Validate design specs before planning
+- **plan-document-reviewer** - Validate implementation plans before execution
+- **code-reviewer** - Structured production-readiness reviews
+
 **Meta**
 - **writing-skills** - Create new skills following best practices
 - **using-superpowers** - Introduction to the skills system
+
+## Non-Interactive Mode
+
+When running in yolo/non-interactive mode (`AskUserQuestion` unavailable), Superpowers skills do **not** silently skip user-choice gates. Instead, the agent outputs a visible decision block before proceeding:
+
+```
+--- ASSUMPTIONS ---
+--- APPROACHES CONSIDERED ---
+--- RECOMMENDATION ---
+--- NEXT STEP ---
+```
+
+This ensures you can review every decision the agent made on your behalf and override it in your next message.
+
+## Plan Mode
+
+Kimi CLI has a native Plan Mode (`EnterPlanMode`/`ExitPlanMode`). In yolo mode both are auto-approved, and `ExitPlanMode` **ignores any `options` parameter** — your approach choices won't be shown. Superpowers skills take precedence over Plan Mode workflow. We recommend using `superpowers:brainstorming` for design and `superpowers:writing-plans` for planning instead of mixing native Plan Mode with Superpowers.
 
 ## Philosophy
 

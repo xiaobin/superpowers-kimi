@@ -37,7 +37,7 @@ kimi --skills-dir /path/to/superpowers-kimi/.agents/skills
 
 ## 基本工作流程
 
-1. **brainstorming（头脑风暴）** - 在写代码之前激活。通过提问精炼粗糙的想法，探索替代方案，分块展示设计以获取验证。保存设计文档。
+1. **brainstorming（头脑风暴）** - 在写代码之前激活。通过提问精炼粗糙的想法，探索替代方案，分块展示设计以获取验证。包含可选的**视觉伙伴**工具，支持在浏览器中展示原型和图表。保存设计文档。
 
 2. **using-git-worktrees（使用 Git 工作树）** - 在设计获批后激活。在新分支上创建隔离的工作空间，运行项目初始化，验证干净的测试基线。
 
@@ -75,9 +75,32 @@ kimi --skills-dir /path/to/superpowers-kimi/.agents/skills
 - **finishing-a-development-branch** - 合并/PR 决策工作流
 - **subagent-driven-development** - 带两阶段评审的快速迭代
 
+**工具与参考资料**
+- **visual-companion（视觉伙伴）** - 在头脑风暴期间提供基于浏览器的原型、图表和可视化 A/B 测试
+- **spec-document-reviewer（规格文档评审）** - 在制定计划前验证设计规格
+- **plan-document-reviewer（计划文档评审）** - 在执行前验证实现计划
+- **code-reviewer（代码评审）** - 结构化的生产就绪性评审
+
 **元技能**
 - **writing-skills** - 按照最佳实践创建新技能
 - **using-superpowers** - 技能系统介绍
+
+## 非交互模式
+
+在 yolo/非交互模式下运行（`AskUserQuestion` 不可用时），Superpowers 技能**不会**悄悄跳过用户选择门控。相反，代理在继续之前会输出一个可见的决策块：
+
+```
+--- ASSUMPTIONS（假设） ---
+--- APPROACHES CONSIDERED（考虑的方案） ---
+--- RECOMMENDATION（推荐） ---
+--- NEXT STEP（下一步） ---
+```
+
+这确保你可以审查代理代你做出的每一个决策，并在下一条消息中覆盖它。
+
+## 计划模式
+
+Kimi CLI 有原生计划模式（`EnterPlanMode`/`ExitPlanMode`）。在 yolo 模式下两者都会自动批准，且 `ExitPlanMode` **会忽略任何 `options` 参数** —— 你的方案选择将不会展示给用户。Superpowers 技能优先于计划模式工作流。我们建议直接使用 `superpowers:brainstorming` 进行设计、`superpowers:writing-plans` 进行计划制定，而不是混用原生计划模式与 Superpowers。
 
 ## 理念
 
